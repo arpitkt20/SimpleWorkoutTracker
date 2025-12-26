@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SimpleWorkoutTracker</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+  <header>
+    <h1>🏋️ SimpleWorkoutTracker</h1>
+  </header>
+
+  <main>
+    <form id="workout-form">
+      <input type="text" id="exercise" placeholder="Exercise" required />
+      <input type="number" id="sets" placeholder="Sets" required />
+      <input type="number" id="reps" placeholder="Reps" required />
+      <input type="number" id="weight" placeholder="Weight (kg)" />
+      <button type="submit">Add Workout</button>
+    </form>
+
+    <section id="workouts"></section>
+  </main>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+</body>
+</html>
